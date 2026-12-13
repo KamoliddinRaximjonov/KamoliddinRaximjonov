@@ -1,8 +1,15 @@
-<a href="https://github.com/KamoliddinRaximjonov"><img src="./profile-coffee-banner.png" width="1200" alt="Kamoliddin Raximjonov — AI Engineer. Applied ML, LLMs and retrieval systems."></a>
+<a href="https://kamoliddinraximjonov.github.io/KamoliddinRaximjonov/"><img src="./profile-coffee-banner.png" width="1200" alt="Kamoliddin Raximjonov — AI Engineer. Applied ML, LLMs and retrieval systems."></a>
 
 I build AI applications with local language models, document retrieval, and applied machine learning.
 
+[View the full CoffeeCamp design ↗](https://kamoliddinraximjonov.github.io/KamoliddinRaximjonov/)
+
 ## AI Engineering Toolkit
+
+<img src="./ai-engineering-toolkit.png" width="987" alt="AI Engineering toolkit with six cards: programming and tools, data and visualization, machine learning and deep learning, LLMs and RAG, evaluation and tracking, and serving and infrastructure.">
+
+<details>
+<summary>Toolkit as text</summary>
 
 | Area | Tools and practices |
 | --- | --- |
@@ -12,6 +19,8 @@ I build AI applications with local language models, document retrieval, and appl
 | **LLMs & RAG** | <img src="./profile-huggingface.png" width="24" height="24" alt="Hugging Face"> <img src="./profile-langchain.png" width="24" height="24" alt="LangChain"> <img src="./profile-faiss.png" width="24" height="24" alt="FAISS"> <img src="./profile-ollama.png" width="24" height="24" alt="Ollama"> <img src="./profile-lora.png" width="24" height="24" alt="LoRA/QLoRA"> <br> Hugging Face · LangChain · FAISS · Ollama · LoRA/QLoRA |
 | **Evaluation & tracking** | <img src="./profile-evaluation.png" width="24" height="24" alt="ML metrics"> <img src="./profile-rageval.png" width="24" height="24" alt="RAG evaluation"> <img src="./profile-mlflow.png" width="24" height="24" alt="MLflow"> <img src="./profile-wandb.png" width="24" height="24" alt="Weights &amp; Biases"> <br> ML metrics · RAG evaluation · MLflow · Weights & Biases |
 | **Serving & infrastructure** | <img src="./profile-fastapi.png" width="24" height="24" alt="FastAPI"> <img src="./profile-docker.png" width="24" height="24" alt="Docker"> <img src="./profile-postgres.png" width="24" height="24" alt="PostgreSQL"> <img src="./profile-qdrant.png" width="24" height="24" alt="Qdrant"> <br> FastAPI · Docker · PostgreSQL · Qdrant |
+
+</details>
 
 ## Selected Projects
 
