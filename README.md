@@ -24,8 +24,13 @@ I build AI applications with local language models, document retrieval, and appl
 
 ## Selected Projects
 
-**[RAG Bot](https://github.com/KamoliddinRaximjonov/RAG_bot)**  
-A question-answering app for a machine learning textbook. It retrieves passages with multilingual E5 embeddings and FAISS, then answers with Qwen 2.5 running locally through Ollama.
+<a href="https://github.com/KamoliddinRaximjonov/RAG_bot"><img src="./project-rag.png" width="386" alt="RAG Bot — A local chatbot that finds relevant passages in a machine learning textbook and answers with Qwen 2.5."></a>
+<a href="https://github.com/KamoliddinRaximjonov/cardio-risk-app"><img src="./project-cardio.png" width="386" alt="Cardio Risk App — A Streamlit project for cardiovascular risk estimation with preprocessing, model evaluation and feature importance."></a>
 
-**[Cardio Risk App](https://github.com/KamoliddinRaximjonov/cardio-risk-app)**  
-An applied ML project for cardiovascular risk prediction.
+## Engineering Practice
+
+- **Prepare data** — Clean tabular inputs and split documents into passages for retrieval.
+- **Build and evaluate** — Train and evaluate ML models, and connect retrieved passages to a local LLM.
+- **Ship a usable interface** — Build Streamlit and Gradio interfaces that make model output easier to explore.
+
+[PyTorch notes ↗](https://github.com/KamoliddinRaximjonov/torch_work) · [Browse repositories ↗](https://github.com/KamoliddinRaximjonov?tab=repositories)
