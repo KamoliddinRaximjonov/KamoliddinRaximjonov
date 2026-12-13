@@ -21,35 +21,3 @@ I build AI applications with local language models, document retrieval, and appl
 | **Serving & infrastructure** | <img src="./profile-fastapi.png" width="24" height="24" alt="FastAPI"> <img src="./profile-docker.png" width="24" height="24" alt="Docker"> <img src="./profile-postgres.png" width="24" height="24" alt="PostgreSQL"> <img src="./profile-qdrant.png" width="24" height="24" alt="Qdrant"> <br> FastAPI · Docker · PostgreSQL · Qdrant |
 
 </details>
-
-## Selected Projects
-
-<a href="https://github.com/KamoliddinRaximjonov/RAG_bot"><img src="./project-rag.png" width="386" alt="RAG Bot — A local chatbot that finds relevant passages in a machine learning textbook and answers with Qwen 2.5."></a>
-<a href="https://github.com/KamoliddinRaximjonov/cardio-risk-app"><img src="./project-cardio.png" width="386" alt="Cardio Risk App — A Streamlit project for cardiovascular risk estimation with preprocessing, model evaluation and feature importance."></a>
-
-## Pinned repositories
-
-<a href="https://kamoliddinraximjonov.github.io/KamoliddinRaximjonov/#coffeecamp-pins-title">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="./coffeecamp-pinned.png">
-    <img src="./coffeecamp-pinned.gif" width="1000" alt="Six pinned repositories in the CoffeeCamp design">
-  </picture>
-</a>
-
-[Python_Data_Science_Handbook](https://github.com/KamoliddinRaximjonov/Python_Data_Science_Handbook) · [NumPy](https://github.com/KamoliddinRaximjonov/NumPy) · [data-structures-and-algorithms](https://github.com/KamoliddinRaximjonov/data-structures-and-algorithms) · [Pandas](https://github.com/KamoliddinRaximjonov/Pandas) · [mini-shell](https://github.com/KamoliddinRaximjonov/mini-shell) · [RAG_bot](https://github.com/KamoliddinRaximjonov/RAG_bot)
-
-## Engineering Practice
-
-- **Prepare data** — Clean tabular inputs and split documents into passages for retrieval.
-- **Build and evaluate** — Train and evaluate ML models, and connect retrieved passages to a local LLM.
-- **Ship a usable interface** — Build Streamlit and Gradio interfaces that make model output easier to explore.
-
-[PyTorch notes ↗](https://github.com/KamoliddinRaximjonov/torch_work) · [Browse repositories ↗](https://github.com/KamoliddinRaximjonov?tab=repositories)
-
-## Contribution activity
-
-<a href="https://kamoliddinraximjonov.github.io/KamoliddinRaximjonov/#coffeecamp-activity-title">
-  <img src="./coffee-contributions.svg" width="1010" alt="CoffeeCamp GitHub contribution calendar for the last year">
-</a>
-
-[View live activity on GitHub ↗](https://github.com/KamoliddinRaximjonov#js-contribution-activity-description)
