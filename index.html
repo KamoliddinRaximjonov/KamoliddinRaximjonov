@@ -652,5 +652,89 @@
   }
 })();
 </script>
+
+<script>
+(() => {
+  const calendar = document.querySelector('.coffeecamp-calendar');
+  const count = document.querySelector('.coffeecamp-activity-header h3');
+  const snapshot = document.querySelector('.coffeecamp-activity-footer p');
+  if (!calendar || !count || !snapshot) return;
+
+  const dataUrl = 'https://raw.githubusercontent.com/KamoliddinRaximjonov/KamoliddinRaximjonov/main/coffee-contributions.json';
+  const ns = 'http://www.w3.org/2000/svg';
+  const dayInMs = 86400000;
+  const colors = ['#eee5d9', '#e3c9af', '#c99873', '#a36e4e', '#784b36'];
+  const shortMonth = new Intl.DateTimeFormat('en', { month: 'short', timeZone: 'UTC' });
+  const longDate = new Intl.DateTimeFormat('en-GB', {
+    day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'
+  });
+  let lastAttempt = 0;
+
+  function node(tag, attrs, text) {
+    const element = document.createElementNS(ns, tag);
+    for (const [key, value] of Object.entries(attrs)) element.setAttribute(key, value);
+    if (text !== undefined) element.textContent = text;
+    return element;
+  }
+
+  function render(data) {
+    if (!Array.isArray(data.days) || data.days.length < 364 || data.days.length > 367) return;
+    const dateStart = Date.parse(data.days[0][0]);
+    if (!Number.isFinite(dateStart) || data.days.at(-1)[0] !== data.through) return;
+    const total = data.days.reduce((sum, [day, qty, level], index) => {
+      if (Date.parse(day) !== dateStart + index * dayInMs || !Number.isInteger(qty) || qty < 0
+          || !Number.isInteger(level) || level < 0 || level >= colors.length) return NaN;
+      return sum + qty;
+    }, 0);
+    if (!Number.isFinite(total) || total !== data.total) return;
+
+    const initialWeekday = new Date(dateStart).getUTCDay();
+    const weeks = Math.ceil((data.days.length + initialWeekday) / 7);
+    const initialWeek = dateStart - initialWeekday * dayInMs;
+    const pitch = 17;
+    const left = 47;
+    const end = new Date(Date.parse(data.through));
+    const heading = `${total} ${total === 1 ? 'contribution' : 'contributions'} in the last year`;
+    const svg = document.createDocumentFragment();
+    svg.append(node('title', {id: 'coffeecamp-graph-title'}, `${heading}, through ${longDate.format(end)}`));
+    let lastMonth = -1;
+    for (let week = 0; week < weeks; week++) {
+      const date = new Date(initialWeek + week * 7 * dayInMs);
+      if (date.getUTCMonth() === lastMonth) continue;
+      svg.append(node('text', {x: left + week * pitch, y: 14}, shortMonth.format(date)));
+      lastMonth = date.getUTCMonth();
+    }
+    for (const [row, label] of [[1,'Mon'],[3,'Wed'],[5,'Fri']]) {
+      svg.append(node('text', {x: 4, y: 39 + row * pitch}, label));
+    }
+    for (const [index, [iso, qty, level]] of data.days.entries()) {
+      const offset = index + initialWeekday;
+      const rect = node('rect', {x: left + Math.floor(offset / 7) * pitch,
+        y: 28 + (offset % 7) * pitch, width: 13, height: 13, rx: 3, fill: colors[level]});
+      rect.append(node('title', {}, `${longDate.format(new Date(iso))}: ${qty} ${qty === 1 ? 'contribution' : 'contributions'}`));
+      svg.append(rect);
+    }
+    calendar.setAttribute('viewBox', `0 0 ${left + weeks * pitch + 4} 149`);
+    calendar.replaceChildren(svg);
+    count.textContent = heading;
+    snapshot.textContent = `GitHub snapshot · ${longDate.format(end)}`;
+  }
+
+  async function refresh() {
+    lastAttempt = Date.now();
+    try {
+      const response = await fetch(dataUrl, { cache: 'no-cache', signal: AbortSignal.timeout(8000) });
+      if (response.ok) render(await response.json());
+    } catch {
+      // Retain the embedded chart if the newest snapshot cannot be loaded.
+    }
+  }
+
+  refresh();
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && Date.now() - lastAttempt > 300000) refresh();
+  });
+})();
+</script>
 </body>
 </html>

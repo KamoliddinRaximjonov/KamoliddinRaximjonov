@@ -45,3 +45,11 @@ I build AI applications with local language models, document retrieval, and appl
 - **Ship a usable interface** — Build Streamlit and Gradio interfaces that make model output easier to explore.
 
 [PyTorch notes ↗](https://github.com/KamoliddinRaximjonov/torch_work) · [Browse repositories ↗](https://github.com/KamoliddinRaximjonov?tab=repositories)
+
+## Contribution activity
+
+<a href="https://kamoliddinraximjonov.github.io/KamoliddinRaximjonov/#coffeecamp-activity-title">
+  <img src="./coffee-contributions.svg" width="1010" alt="CoffeeCamp GitHub contribution calendar for the last year">
+</a>
+
+[View live activity on GitHub ↗](https://github.com/KamoliddinRaximjonov#js-contribution-activity-description)
