@@ -72,6 +72,80 @@
   .coffeecamp-calendar-key { display: flex; align-items: center; gap: 4px }
   .coffeecamp-calendar-key i { display: inline-block; width: 11px; height: 11px; border-radius: 2px }
   @media(max-width:656px) { .coffeecamp-pin-grid { grid-template-columns: 1fr } .coffeecamp-pin, .coffeecamp-activity-card { padding: 15px } }
+
+  main > a:first-child {
+    display: block;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 20px;
+  }
+  main > a:first-child::after {
+    position: absolute;
+    inset: 0;
+    content: '';
+    pointer-events: none;
+    background: linear-gradient(110deg, transparent 25%, #fff9eb80 48%, transparent 72%);
+    translate: -125% 0;
+    animation: coffee-banner-light 1.55s 160ms cubic-bezier(.2,.65,.35,1) both;
+  }
+  .banner { transition: scale 420ms cubic-bezier(.2,.65,.35,1) }
+  .card, .project-card, .coffeecamp-pin, .coffeecamp-activity-card, .practice-panel {
+    transition: transform 260ms cubic-bezier(.2,.7,.3,1), box-shadow 260ms ease, border-color 260ms ease;
+  }
+  .card i { transition: transform 230ms cubic-bezier(.2,.7,.3,1), background-color 230ms ease }
+  .project-card .project-art { transition: filter 280ms ease }
+  .coffeecamp-calendar rect {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 170ms ease, filter 170ms ease, stroke 170ms ease;
+  }
+  .project-link, .coffeecamp-pin-header h3 a, .profile-footer a, .coffeecamp-activity-header a {
+    transition: color 180ms ease, text-decoration-color 180ms ease;
+  }
+  .project-link span { display: inline-block; transition: transform 200ms ease }
+  .coffeecamp-activity-card:focus-within, .coffeecamp-pin:focus-within, .project-card:focus-within {
+    border-color: #c9a98d;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    main > a:first-child:hover .banner { scale: 1.012 }
+    .card:hover, .project-card:hover, .coffeecamp-pin:hover {
+      transform: translateY(-4px);
+      border-color: #d9c0a8;
+      box-shadow: 0 12px 26px #76523a14;
+    }
+    .card li:hover i { transform: translateY(-3px) scale(1.07); background-color: #fff }
+    .project-card:hover .project-art { filter: saturate(1.13) }
+    .project-link:hover span { transform: translate(2px,-2px) }
+    .coffeecamp-calendar rect:hover { transform: scale(1.18); filter: saturate(1.12) }
+  }
+  .coffee-reveal-pending { opacity: 0; translate: 0 14px }
+  .coffee-reveal-in {
+    animation: coffee-section-in 440ms cubic-bezier(.2,.72,.3,1) both;
+    animation-delay: var(--coffee-enter-delay, 0ms);
+  }
+  @keyframes coffee-banner-light {
+    from { translate: -125% 0 }
+    to { translate: 125% 0 }
+  }
+  @keyframes coffee-section-in {
+    from { opacity: 0; translate: 0 14px }
+    to { opacity: 1; translate: 0 0 }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    main > a:first-child::after { content: none }
+    .banner, .card, .project-card, .coffeecamp-pin, .coffeecamp-activity-card,
+    .practice-panel, .card i, .project-card .project-art, .coffeecamp-calendar rect,
+    .project-link, .project-link span, .coffeecamp-pin-header h3 a, .profile-footer a,
+    .coffeecamp-activity-header a, .coffee-reveal-in, .coffee-reveal-pending {
+      animation: none !important;
+      transition: none !important;
+      transform: none !important;
+      translate: none !important;
+      scale: none !important;
+      opacity: 1 !important;
+    }
+  }
 </style>
 </head>
 <body>
@@ -547,5 +621,36 @@
     <nav aria-label="More repositories"><a href="https://github.com/KamoliddinRaximjonov/torch_work">PyTorch notes ↗</a><a href="https://github.com/KamoliddinRaximjonov?tab=repositories">Browse repositories ↗</a></nav>
   </footer>
 </main>
+
+<script>
+(() => {
+  if (!('IntersectionObserver' in window)
+      || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const items = [...document.querySelectorAll(
+    '.grid .card, .project-grid .project-card, .practice-panel, .coffeecamp-pin, .coffeecamp-activity-card'
+  )];
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) reveal(entry.target, true);
+    }
+  }, { rootMargin: '0px 0px -22px', threshold: 0 });
+
+  function reveal(item, animate) {
+    item.classList.remove('coffee-reveal-pending');
+    if (animate) item.classList.add('coffee-reveal-in');
+    observer.unobserve(item);
+  }
+
+  for (const [index, item] of items.entries()) {
+    if (item.getBoundingClientRect().top <= innerHeight + 12) continue;
+    item.style.setProperty('--coffee-enter-delay', `${(index % 2) * 65}ms`);
+    item.classList.add('coffee-reveal-pending');
+    item.addEventListener('focusin', () => reveal(item, false), { once: true });
+    item.addEventListener('animationend', () => item.classList.remove('coffee-reveal-in'), { once: true });
+    observer.observe(item);
+  }
+})();
+</script>
 </body>
 </html>
