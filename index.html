@@ -718,15 +718,31 @@
     calendar.replaceChildren(svg);
     count.textContent = heading;
     snapshot.textContent = `GitHub snapshot · ${longDate.format(end)}`;
+    return true;
   }
 
   async function refresh() {
     lastAttempt = Date.now();
+    async function fetchJson(url) {
+      const response = await fetch(url, {
+        credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(6500)
+      });
+      if (!response.ok) throw new Error('Contribution data is unavailable');
+      return response.json();
+    }
+    const liveUrl = 'https://github-contributions-api.jogruber.de/v4/KamoliddinRaximjonov?y=last';
     try {
-      const response = await fetch(dataUrl, { cache: 'no-cache', signal: AbortSignal.timeout(8000) });
-      if (response.ok) render(await response.json());
+      const live = await fetchJson(liveUrl);
+      const days = live.contributions.map(day => [day.date, day.count, day.level]);
+      const snapshot = { total: live.total.lastYear, through: days.at(-1)?.[0], days };
+      if (render(snapshot)) return;
     } catch {
-      // Retain the embedded chart if the newest snapshot cannot be loaded.
+      // Fall back to the latest repository snapshot.
+    }
+    try {
+      render(await fetchJson(dataUrl));
+    } catch {
+      // Keep the embedded calendar if neither public snapshot is available.
     }
   }
 
